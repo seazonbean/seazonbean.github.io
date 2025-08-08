@@ -1,0 +1,180 @@
+{
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企薇黄金甲 | 技术团队：SeazonBean组</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header class="bg-gradient-to-r from-blue-600 to-indigo-700 shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-white flex items-center">
+                    <i class="fas fa-link mr-3"></i>
+                    企V黄金甲
+                    <span class="ml-4 text-xs bg-white text-blue-600 px-2 py-1 rounded-full">v2.1.0</span>
+                </h1>
+                <div class="text-white text-sm">
+                    <span class="hidden md:inline-block mr-4">技术团队：SeazonBean组</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto p-4 md:p-8 max-w-3xl">
+      <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 mt-8">
+        <form id="shortenForm" class="space-y-6">
+          <div>
+            <label for="url" class="block text-gray-700 text-lg font-medium mb-2">要叠甲的链接</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                <i class="fa fa-link"></i>
+              </span>
+              <input 
+                type="url" 
+                id="url" 
+                placeholder="https://网址.com" 
+                required
+                class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+              >
+            </div>
+          </div>
+
+          <div>
+            <label for="customSlug" class="block text-gray-700 text-lg font-medium mb-2">定制后缀</label>
+            <div class="relative flex items-center">
+              <span class="absolute left-0 text-gray-500 px-3">
+                /
+              </span>
+              <input 
+                type="text" 
+                id="customSlug" 
+                placeholder="后缀" 
+                pattern="[a-zA-Z0-9_-]{3,}"
+                title="3+ alphanumeric characters, underscores or hyphens"
+                class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+              >
+            </div>
+          </div>
+
+          <button 
+            type="submit" 
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition flex items-center justify-center space-x-2"
+          >
+            <i class="fa fa-compress"></i>
+            <span>叠甲</span>
+          </button>
+        </form>
+
+        <div id="result" class="mt-6 hidden">
+          <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+            <h3 class="text-lg font-medium text-gray-700 mb-2">Shortened URL</h3>
+            <div class="flex items-center">
+              <input 
+                type="text" 
+                id="shortUrl" 
+                readonly 
+                class="flex-grow p-2 border border-gray-300 rounded-l-lg focus:outline-none"
+              >
+              <button 
+                id="copyBtn" 
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-r-lg transition"
+              >
+                <i class="fa fa-copy"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-gray-100 border-t mt-12">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-600 text-sm mb-4 md:mb-0">
+                    <p>© 2025 企薇黄金甲 - 技术团队：四季逗荣誉出品</p>
+                    <p class="mt-1">版本 v2.1.0 | 最后更新 2025-08-06</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-blue-600">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-blue-600">
+                        <i class="fas fa-question-circle"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-blue-600">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('shortenForm');
+        const result = document.getElementById('result');
+        const shortUrlInput = document.getElementById('shortUrl');
+        const copyBtn = document.getElementById('copyBtn');
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          
+          const url = document.getElementById('url').value;
+          const customSlug = document.getElementById('customSlug').value;
+
+          try {
+            const response = await fetch('/api/shorten', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ url, customSlug: customSlug || undefined }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(data.error || 'Something went wrong');
+            }
+
+            shortUrlInput.value = data.shortUrl;
+            result.classList.remove('hidden');
+          } catch (error) {
+            alert(error.message);
+          }
+        });
+
+        copyBtn.addEventListener('click', () => {
+          shortUrlInput.select();
+          document.execCommand('copy');
+          copyBtn.innerHTML = '<i class="fa fa-check"></i>';
+          setTimeout(() => {
+            copyBtn.innerHTML = '<i class="fa fa-copy"></i>';
+          }, 2000);
+        });
+      });
+    </script>
+  </body>
+  </html>
+}
